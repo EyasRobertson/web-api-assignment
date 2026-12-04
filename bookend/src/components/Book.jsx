@@ -9,7 +9,7 @@ import Typography from '@mui/material/Typography';
 import DeleteIcon from '@mui/icons-material/Delete';
 import DoneIcon from '@mui/icons-material/Done';
 
-const Task = (props) => {
+const Book = (props) => {
     
     return (
 		<Grid key={props.id} size={{ xs: 8, sm:6, md: 4 }}>
@@ -44,30 +44,20 @@ const Task = (props) => {
 						  variant="subtitle2"
 						  color="text.primary"
 						>
-						  Due: {props.deadline}
+						  Published: {props.published}
 						</Typography>
 					</Box>
-						<Typography
-						component="p"
-						variant="subtitle1"
-						align="center"
-						sx={{ fontStyle: 'italic' ,
-						  color: props.done ? 'white' : 'black'}}
-						>
-						{props.description}
-					    </Typography>
-						
-						<Typography className={props.priority}
+						<Typography className={props.rating}
 						sx={{
-						  backgroundColor: props.priority=='Low' ? 'darkgreen' : props.priority=='Medium' ? 'yellow' : 'darkred' ,
-						  color: props.priority=='Medium' ? 'black' : 'white',
+						  backgroundColor: props.rating=='Low' ? 'darkgreen' : props.rating=='Medium' ? 'yellow' : 'darkred' ,
+						  color: props.ratng=='Medium' ? 'black' : 'white',
 						  justifyContent: 'center',
 						  alignItems: 'baseline',
 						  mb: 2,
 						  padding: '20px'
 						}}
 						>
-						{props.priority}
+						{props.rating}
 						</Typography>
 				</CardContent>
 				<CardActions
@@ -89,7 +79,7 @@ const Task = (props) => {
 						variant="contained"
 						size="small"
 						color="error"
-						onClick={props.deleteTask}
+						onClick={props.deleteBook}
 					>
 						<DeleteIcon/>
 					</Button>
@@ -99,4 +89,4 @@ const Task = (props) => {
     )
 }
 
-export default Task;
+export default Book;

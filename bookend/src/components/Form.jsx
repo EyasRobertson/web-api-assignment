@@ -5,37 +5,9 @@ import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import InputLabel from '@mui/material/InputLabel';
 
-const AddTaskForm = (props) => {
+const AddBookForm = (props) => {
 
   return (
-  /*
-    <div>
-      <form onSubmit={props.submit}>
-        <label>
-            Task title:
-            <input type="text" name="title" required onChange={(event) => props.change(event)}/>
-        </label>
-        <br />
-        <label>
-            Due date:
-            <input type="date" name="deadline" required onChange={(event) => props.change(event)}/>
-        </label>
-        <br />
-        <label>
-            Details:
-            <input type="text" name="description" onChange={(event) => props.change(event)}/>
-        </label>
-		<br/>
-		<label>
-			Priority:
-			
-		</label>
-		
-        <input type="submit" value="Submit" />
-        </form>
-    </div>
-	*/
-	
 	<Box
 	  component="form"
 	  sx={{
@@ -48,7 +20,7 @@ const AddTaskForm = (props) => {
 			required
 			id="outlined-required"
 			name="title"
-			label="Task Title"
+			label="Book Title"
 			slotProps={{ inputLabel: { shrink: true } }}
 			onChange={(event) => props.change(event)}
 		  />
@@ -56,8 +28,41 @@ const AddTaskForm = (props) => {
 		<div>
 		  <TextField
 			required
-			name="deadline"
-			label="Deadline"
+			id="outlined-required"
+			name="author"
+			label="Book Author"
+			slotProps={{ inputLabel: { shrink: true } }}
+			onChange={(event) => props.change(event)}
+		  />
+		</div>
+		<div>
+		  <TextField
+			required
+			name="published"
+			label="Date Published"
+			slotProps={{ inputLabel: { shrink: true } }}
+			type="date"
+			onChange={(event) => props.change(event)}
+		  />
+		</div>
+		<div>
+			<InputLabel id="rating-label">Rating</InputLabel>
+			<Select
+			labelId="rating-label"
+			name="rating"
+			label="Book Rating"
+			onChange={(event) => props.change(event)}
+			>
+				<MenuItem value="Low">Low</MenuItem>
+				<MenuItem value="Medium">Medium</MenuItem>
+				<MenuItem value="High">High</MenuItem>
+			</Select>
+		</div>
+		<div>
+		  <TextField
+			required
+			name="started"
+			label="Date Started Reading"
 			slotProps={{ inputLabel: { shrink: true } }}
 			type="date"
 			onChange={(event) => props.change(event)}
@@ -65,28 +70,13 @@ const AddTaskForm = (props) => {
 		</div>
 		<div>
 		  <TextField
-			name="description"
-			id="outlined-multiline-static"
-			label="Task Details"
+			required
+			name="finished"
+			label="Date Finished Reading"
 			slotProps={{ inputLabel: { shrink: true } }}
-			multiline
-			rows={4}
+			type="date"
 			onChange={(event) => props.change(event)}
 		  />
-		</div>
-		
-		<div>
-			<InputLabel id="priority-label">Priority</InputLabel>
-			<Select
-			labelId="priority-label"
-			name="priority"
-			label="Priority"
-			onChange={(event) => props.change(event)}
-			>
-				<MenuItem value="Low">Low</MenuItem>
-				<MenuItem value="Medium">Medium</MenuItem>
-				<MenuItem value="High">High</MenuItem>
-			</Select>
 		</div>
 
 		<div>
@@ -107,4 +97,4 @@ const AddTaskForm = (props) => {
   )
 };
 
-export default AddTaskForm;
+export default AddBookForm;

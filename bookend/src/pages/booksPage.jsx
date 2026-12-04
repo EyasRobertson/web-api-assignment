@@ -1,17 +1,17 @@
-import Task from '../components/Task';
-import AddTaskForm from '../components/Form';
+import Book from '../components/Book';
+import AddBookForm from '../components/Form';
 import { useState, useEffect } from 'react';
-import { getTasks, addTask, deleteTask, updateTask } from "../api/tasky-api";
+import { getBooks, addBook, deleteBook, updateBook } from "../api/book-api";
 import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
 
-function TasksPage() {
+function BooksPage() {
 
-  const [taskState, setTaskState] = useState({ tasks: [] });
+  const [bookState, setBookState] = useState({ books: [] });
 
   useEffect(() => {
-    getTasks().then(tasks => {
-      setTaskState({ tasks: tasks });
+    getBooks().then(books => {
+      setBookState({ tasks: tasks });
     });
   }, []);
 
@@ -24,19 +24,19 @@ function TasksPage() {
 
   //console.log(formState);
 
-  const doneHandler = (taskIndex) => {
-    const tasks = [...taskState.tasks];
-    tasks[taskIndex].done = !tasks[taskIndex].done;
-    updateTask(tasks[taskIndex]);
-    setTaskState({ tasks });
+  const doneHandler = (bookIndex) => {
+    const books = [...bookState.books];
+    books[bookIndex].done = !books[bookIndex].done;
+    updateBook(books[bookIndex]);
+    setBookState({ books });
   }
 
-  const deleteHandler = (taskIndex) => {
-    const tasks = [...taskState.tasks];
-    const id = tasks[taskIndex]._id;
-    tasks.splice(taskIndex, 1);
-    deleteTask(id);
-    setTaskState({ tasks });
+  const deleteHandler = (bookIndex) => {
+    const books = [...bookState.books];
+    const id = books[bookIndex]._id;
+    books.splice(bookIndex, 1);
+    deleteBook(id);
+    setBookState({ books });
   }
 
   const formChangeHandler = (event) => {
@@ -46,14 +46,14 @@ function TasksPage() {
       case "title":
         form.title = event.target.value;
         break;
-      case "description":
-        form.description = event.target.value;
+      case "author":
+        form.author = event.target.value;
         break;
-      case "deadline":
-        form.deadline = event.target.value;
+      case "published":
+        form.published = event.target.value;
         break;
-      case "priority":
-        form.priority = event.target.value;
+      case "rating":
+        form.rating = event.target.value;
         break;
       default:
         form = formState;
@@ -63,16 +63,16 @@ function TasksPage() {
 
   const formSubmitHandler = async (event) => {
     event.preventDefault();
-    const tasks = taskState.tasks ? [...taskState.tasks] : [];
+    const books = bookState.books ? [...bookState.books] : [];
     const form = { ...formState };
-    const newTask = await addTask(form);
-    tasks.push(newTask);
-    setTaskState({ tasks });
+    const newBook = await addBook(form);
+    books.push(newBook);
+    setBookState({ books });
   }
 
   return (
     <>
-      {/* Task Card Grid */}
+      {/* Book Card Grid */}
       <Container maxWidth="md" component="main">
         <Grid
           container
@@ -81,16 +81,16 @@ function TasksPage() {
             justifyContent: "center"
           }}
         >
-          {taskState.tasks.map((task, index) => (
-            <Task
-              title={task.title}
-              description={task.description}
-              deadline={task.deadline}
-              done={task.done}
-              priority={task.priority}
+          {bookState.books.map((book, index) => (
+            <Book
+              title={book.title}
+              author={book.author}
+              published={book.published}
+              description={book.description}
+              rating={book.rating}
               key={task._id}
               markDone={() => doneHandler(index)}
-              deleteTask={() => deleteHandler(index)}
+              deleteBook={() => deleteHandler(index)}
             />
           ))}
         </Grid>
@@ -121,4 +121,4 @@ function TasksPage() {
   );
 }
 
-export default TasksPage;
+export default BooksPage;
