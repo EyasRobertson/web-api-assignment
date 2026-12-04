@@ -1,4 +1,6 @@
 import express from 'express';
+import { v4 as uuidv4 } from 'uuid';
+
 import { booksData } from './phonyData';
 
 const router = express.Router(); 
@@ -16,6 +18,20 @@ router.get('/:id',(req,res)=>{
 		return res.status(404).json({status:404,msg:'Book not found'});
 	}
 	return res.status(200).json(book);
+});
+
+//add a book to phony data
+router.post('/',(req,res)=>{
+	const {title,author,published}=req.body;
+	const newBook={
+		id:uuidv4(),
+		title,
+		author,
+		published
+	};
+	booksData.books.push(newBook);
+	res.status(201).json(newBook);
+	booksData.total_results++;
 });
 
 export default router;
