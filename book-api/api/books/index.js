@@ -34,4 +34,28 @@ router.post('/',(req,res)=>{
 	booksData.total_results++;
 });
 
+//update phony data 
+router.put('/:id', (req, res) => {
+    const { id } = req.params;
+    const bookIndex = booksData.books.findIndex(book => book.id === id); 
+    if (bookIndex === -1) {
+        return res.status(404).json({ status: 404, message: 'book not found' });
+    }
+    const updatedBook = { ...booksData.books[bookIndex], ...req.body, id:id };
+    booksData.books[bookIndex] = updatedBook;
+    res.json(updatedBook);
+});
+
+//delete a phony book
+router.delete('/:id',(req,res)=>{
+	const{id}=req.params;
+	const bookIndex = booksData.books.findIndex(book=>book.id ===id);
+	
+	if(bookIndex === -1) return res.status(404).json({status:404,msg:'book not found'});
+	
+	booksData.books.splice(taskIndex, 1);
+	res.status(204).send();
+	booksData.total_results--;
+});
+
 export default router;
