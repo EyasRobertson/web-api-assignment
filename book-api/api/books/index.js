@@ -1,7 +1,7 @@
 import express from 'express';
 import Book from './bookModel';
 import { v4 as uuidv4 } from 'uuid';
-
+import asyncHandler from 'express-async-handler';
 import { booksData } from './phonyData';
 
 const router = express.Router(); 
@@ -68,7 +68,7 @@ router.get('/',async(req,res)=>{
 });
 
 //create a book
-router.post('/',async(req,res)=>{
+router.post('/',asyncHandler(async(req,res))=>{
 	const book = await Book(req.body).save();
 	res.status(201).json(book);
 });
