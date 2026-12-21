@@ -90,7 +90,7 @@ const AddBookForm = (props) => {
 			  width: '95%'
 			}}
 		  >
-			Add Task
+			Add Book
 		  </Button>
 		</div>
 	</Box>
