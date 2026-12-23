@@ -13,9 +13,13 @@ const SignUpPage = () => {
 
   const register = async () => {
 	setErrMsg("");
+	
     let passwordRegEx = /^(?=.*[A-Z])(?=.*[a-z])(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/;
+	
     const validPassword = passwordRegEx.test(password);
+	
 	let result = await context.register(userName, password);
+	
     if (validPassword && password === passwordAgain) {
 	  if(result.success){
 		setRegistered(result.success);
@@ -24,7 +28,6 @@ const SignUpPage = () => {
 	else{
 		setErrMsg(result.msg);
 	}
-	
   };
 
   if (registered === true) {
