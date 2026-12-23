@@ -11,7 +11,7 @@ function BooksPage() {
 
   useEffect(() => {
     getBooks().then(books => {
-      setBookState({ tasks: tasks });
+      setBookState({ books: books });
     });
   }, []);
 
@@ -88,16 +88,16 @@ function BooksPage() {
               published={book.published}
               description={book.description}
               rating={book.rating}
-              key={task._id}
+              key={book._id}
               markDone={() => doneHandler(index)}
               deleteBook={() => deleteHandler(index)}
             />
           ))}
         </Grid>
       </Container>
-      {/* End Task Card Grid */}
+      {/* End Book Card Grid */}
 
-      {/* Footer - Add Task Form */}
+      {/* Footer - Add Book Form */}
       <Container
         component="footer"
         sx={{
@@ -109,7 +109,7 @@ function BooksPage() {
         <Grid container sx={{
           justifyContent: "center"
         }}>
-          <AddTaskForm
+          <AddBookForm
             submit={formSubmitHandler}
             change={formChangeHandler}
           />

@@ -37,7 +37,6 @@ const AddBookForm = (props) => {
 		</div>
 		<div>
 		  <TextField
-			required
 			name="published"
 			label="Date Published"
 			slotProps={{ inputLabel: { shrink: true } }}
@@ -60,7 +59,6 @@ const AddBookForm = (props) => {
 		</div>
 		<div>
 		  <TextField
-			required
 			name="started"
 			label="Date Started Reading"
 			slotProps={{ inputLabel: { shrink: true } }}
@@ -70,7 +68,6 @@ const AddBookForm = (props) => {
 		</div>
 		<div>
 		  <TextField
-			required
 			name="finished"
 			label="Date Finished Reading"
 			slotProps={{ inputLabel: { shrink: true } }}
