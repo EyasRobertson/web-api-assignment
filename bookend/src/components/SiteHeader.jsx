@@ -6,9 +6,16 @@ import { AppBar, Toolbar, Box, Typography, Button } from "@mui/material";
 const Header = () => {
   const context = useContext(AuthContext);
   const navigate = useNavigate();
+  
+	function MouseOver(event) {
+        event.target.style.background = 'red';
+    }
+	function MouseOut(event) {
+        event.target.style.background = '#1a3173';
+    }
 
   return (
-    <AppBar position="static" elevation={0} sx={{ bgcolor: "#4f4f4f", mb: '1em'}}>
+    <AppBar position="static" elevation={0} sx={{ bgcolor: "#1a3173", mb: '1em'}}>
       <Toolbar sx={{ justifyContent: "space-between" }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 3 }}>
           <Typography
@@ -32,7 +39,7 @@ const Header = () => {
               </>
             ) : (
               <>
-                <Button color="inherit" component={Link} to="/login">
+                <Button color="inherit" onMouseEnter={MouseOver} onMouseOut={MouseOut}component={Link} to="/login">
                   Login
                 </Button>
                 <Button color="inherit" component={Link} to="/signup">
