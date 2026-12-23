@@ -8,8 +8,14 @@ import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
 import DeleteIcon from '@mui/icons-material/Delete';
 import DoneIcon from '@mui/icons-material/Done';
+import StarIcon from '@mui/icons-material/Star';
 
 const Book = (props) => {
+	
+	const rateNum = props.rating;
+	
+	
+	
     
     return (
 		<Grid key={props.id} size={{ xs: 8, sm:6, md: 4 }}>
@@ -35,7 +41,7 @@ const Book = (props) => {
 						  justifyContent: 'center',
 						  alignItems: 'baseline',
 						  mb: 2,
-						  padding: '20px',
+						  padding: '10px',
 						  color: props.done ? 'white' : 'black'
 						}}
 					>
@@ -44,21 +50,50 @@ const Book = (props) => {
 						  variant="subtitle2"
 						  color="text.primary"
 						>
-						  Published: {props.published}
+						  Author: {props.author}
 						</Typography>
 					</Box>
-						<Typography className={props.rating}
+					<Box
 						sx={{
-						  backgroundColor: props.rating=='Low' ? 'darkgreen' : props.rating=='Medium' ? 'yellow' : 'darkred' ,
-						  color: props.ratng=='Medium' ? 'black' : 'white',
+						  display: 'flex',
 						  justifyContent: 'center',
 						  alignItems: 'baseline',
 						  mb: 2,
-						  padding: '20px'
+						  padding: '5px',
+						  color: props.done ? 'white' : 'black'
 						}}
+					>
+						<Typography
+						  component="p"
+						  variant="subtitle"
+						  color="text.primary"
 						>
-						{props.rating}
+{props.rating == "One" ? <StarIcon/>: props.rating == "Two" ?<><StarIcon/><StarIcon/></>:props.rating == "Three" ? <><StarIcon/><StarIcon/><StarIcon/></>:props.rating == "Four" ?<><StarIcon/><StarIcon/><StarIcon/><StarIcon/></> :<><StarIcon/><StarIcon/><StarIcon/><StarIcon/><StarIcon/></>}
+
 						</Typography>
+					</Box>
+					<Box
+						sx={{
+						  display: 'flex',
+						  justifyContent: 'center',
+						  alignItems: 'baseline',
+						  mb: 2,
+						  padding: '10px',
+						  color: props.done ? 'white' : 'black'
+						}}
+					>
+						<Typography
+						  component="p"
+						  variant="subtitle"
+						  color="text.primary"
+						>
+							Published: {props.published}
+							<br/>
+							Started: {props.started_reading} 
+							<br/>
+							Finished: {props.finished_reading}
+						</Typography>
+					</Box>
 				</CardContent>
 				<CardActions
 				  sx={{

@@ -52,9 +52,11 @@ const AddBookForm = (props) => {
 			label="Book Rating"
 			onChange={(event) => props.change(event)}
 			>
-				<MenuItem value="Low">Low</MenuItem>
-				<MenuItem value="Medium">Medium</MenuItem>
-				<MenuItem value="High">High</MenuItem>
+				<MenuItem value="One">One</MenuItem>
+				<MenuItem value="Two">Two</MenuItem>
+				<MenuItem value="Three">Three</MenuItem>
+				<MenuItem value="Four">Four</MenuItem>
+				<MenuItem value="Five">Five</MenuItem>
 			</Select>
 		</div>
 		<div>

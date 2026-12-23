@@ -10,7 +10,7 @@ const BookSchema = new Schema({
 	author: { type: String, required: true },
 	published: Date,
 	done: Boolean,
-	rating: {type: String, enum: ["Low","Medium","High"]},
+	rating: {type: String, enum: ["One","Two","Three","Four","Five"]},
 	started_reading:Date,
 	finished_reading: Date
 });
