@@ -30,10 +30,10 @@ const Header = () => {
           <Box component="nav" sx={{ display: "flex", gap: 3 }}>
             {context.isAuthenticated ? (
               <>
-                <Button color="inherit" component={Link} to="/books">
+                <Button color="inherit"onMouseEnter={MouseOver} onMouseOut={MouseOut} component={Link} to="/books">
                   Books
                 </Button>
-                <Button color="inherit" component={Link} to="/profile">
+                <Button color="inherit"onMouseEnter={MouseOver} onMouseOut={MouseOut} component={Link} to="/profile">
                   Profile
                 </Button>
               </>
@@ -42,7 +42,7 @@ const Header = () => {
                 <Button color="inherit" onMouseEnter={MouseOver} onMouseOut={MouseOut}component={Link} to="/login">
                   Login
                 </Button>
-                <Button color="inherit" component={Link} to="/signup">
+                <Button color="inherit"onMouseEnter={MouseOver} onMouseOut={MouseOut} component={Link} to="/signup">
                   Signup
                 </Button>
               </>
