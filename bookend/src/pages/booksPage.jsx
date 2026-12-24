@@ -4,33 +4,29 @@ import { useState, useEffect } from 'react';
 import { getBooks, addBook, deleteBook, updateBook } from "../api/book-api";
 import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
+import AddToFavouritesIcon from '../components/AddToFavourites';
+
 
 function BooksPage() {
-
   const [bookState, setBookState] = useState({ books: [] });
-
   useEffect(() => {
     getBooks().then(books => {
       setBookState({ books: books });
     });
   }, []);
-
   const [formState, setFormState] = useState({
     title: "",
     description: "",
     deadline: "",
     priority: "Low"
   });
-
   //console.log(formState);
-
   const doneHandler = (bookIndex) => {
     const books = [...bookState.books];
     books[bookIndex].done = !books[bookIndex].done;
     updateBook(books[bookIndex]);
     setBookState({ books });
   }
-
   const deleteHandler = (bookIndex) => {
     const books = [...bookState.books];
     const id = books[bookIndex]._id;
@@ -38,10 +34,8 @@ function BooksPage() {
     deleteBook(id);
     setBookState({ books });
   }
-
   const formChangeHandler = (event) => {
     let form = { ...formState };
-
     switch (event.target.name) {
       case "title":
         form.title = event.target.value;
@@ -60,7 +54,6 @@ function BooksPage() {
     }
     setFormState(form);
   }
-
   const formSubmitHandler = async (event) => {
     event.preventDefault();
     const books = bookState.books ? [...bookState.books] : [];
@@ -69,7 +62,6 @@ function BooksPage() {
     books.push(newBook);
     setBookState({ books });
   }
-
   return (
     <>
       {/* Book Card Grid */}
@@ -82,6 +74,7 @@ function BooksPage() {
           }}
         >
           {bookState.books.map((book, index) => (
+		  <>
             <Book
               title={book.title}
               author={book.author}
@@ -92,11 +85,13 @@ function BooksPage() {
               markDone={() => doneHandler(index)}
               deleteBook={() => deleteHandler(index)}
             />
+			<AddToFavouritesIcon book={book} />
+			</>
           ))}
         </Grid>
+
       </Container>
       {/* End Book Card Grid */}
-
       {/* Footer - Add Book Form */}
       <Container
         component="footer"
@@ -116,9 +111,7 @@ function BooksPage() {
         </Grid>
       </Container>
       {/* End Footer */}
-
     </>
   );
 }
-
 export default BooksPage;

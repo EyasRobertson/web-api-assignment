@@ -9,6 +9,29 @@ export const getBooks = async () => {
     return response.json();
 };
 
+export const getBook = async (args) => {
+  console.log(args)
+  const [, idPart] = args.queryKey;
+  const { id } = idPart;
+  const response = await fetch(
+    `http://localhost:8080/api/books/${id}`,{
+		headers: {
+                'Authorization': window.localStorage.getItem('token')
+            }
+	}
+  ).then((response) => {
+    if (!response.ok) {
+      return response.json().then((error) => {
+        throw new Error(error.status_message || "Something went wrong");
+      });
+    }
+    return response.json();
+  })
+  .catch((error) => {
+    throw error
+ });
+};
+
 export const addBook = async(data) => {
     const res = await fetch(
         `http://localhost:8080/api/books`,

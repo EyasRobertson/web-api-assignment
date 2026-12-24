@@ -9,6 +9,7 @@ import Typography from '@mui/material/Typography';
 import DeleteIcon from '@mui/icons-material/Delete';
 import DoneIcon from '@mui/icons-material/Done';
 import StarIcon from '@mui/icons-material/Star';
+import HeartIcon from '@mui/icons-material/Favorite'
 
 const Book = (props) => {
 	
@@ -68,8 +69,7 @@ const Book = (props) => {
 						  variant="subtitle"
 						  color="text.primary"
 						>
-{props.rating == "One" ? <StarIcon/>: props.rating == "Two" ?<><StarIcon/><StarIcon/></>:props.rating == "Three" ? <><StarIcon/><StarIcon/><StarIcon/></>:props.rating == "Four" ?<><StarIcon/><StarIcon/><StarIcon/><StarIcon/></> :<><StarIcon/><StarIcon/><StarIcon/><StarIcon/><StarIcon/></>}
-
+							{props.rating == "One" ? <StarIcon/>: props.rating == "Two" ?<><StarIcon/><StarIcon/></>:props.rating == "Three" ? <><StarIcon/><StarIcon/><StarIcon/></>:props.rating == "Four" ?<><StarIcon/><StarIcon/><StarIcon/><StarIcon/></> :<><StarIcon/><StarIcon/><StarIcon/><StarIcon/><StarIcon/></>}
 						</Typography>
 					</Box>
 					<Box
@@ -109,7 +109,14 @@ const Book = (props) => {
 					>
 					<DoneIcon/>
 					</Button>
-					
+					<Button
+						variant="filled"
+						size="small"
+						color="error"
+						onClick={props.favouriteBook}
+					>
+						<HeartIcon/>
+					</Button>
 					<Button
 						variant="contained"
 						size="small"

@@ -33,9 +33,13 @@ const Header = () => {
                 <Button color="inherit"onMouseEnter={MouseOver} onMouseOut={MouseOut} component={Link} to="/books">
                   Books
                 </Button>
+				<Button color="inherit"onMouseEnter={MouseOver} onMouseOut={MouseOut} component={Link} to="/favourites">
+                  Favourites
+                </Button>
                 <Button color="inherit"onMouseEnter={MouseOver} onMouseOut={MouseOut} component={Link} to="/profile">
                   Profile
                 </Button>
+				
               </>
             ) : (
               <>
