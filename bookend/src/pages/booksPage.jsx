@@ -84,8 +84,9 @@ function BooksPage() {
               key={book._id}
               markDone={() => doneHandler(index)}
               deleteBook={() => deleteHandler(index)}
+			  favouriteBook={true}
+			  book={book}
             />
-			<AddToFavouritesIcon book={book} />
 			</>
           ))}
         </Grid>

@@ -10,6 +10,7 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import DoneIcon from '@mui/icons-material/Done';
 import StarIcon from '@mui/icons-material/Star';
 import HeartIcon from '@mui/icons-material/Favorite'
+import AddToFavouritesIcon from '../components/AddToFavourites';
 
 const Book = (props) => {
 	
@@ -89,14 +90,9 @@ const Book = (props) => {
 						<DoneIcon/>
 					</Button></>
 				:""}
-				{/**<Button
-						variant="filled"
-						size="small"
-						color="error"
-						onClick={props.favouriteBook}
-					>
-						<HeartIcon/>
-				</Button>**/}
+				{props.favouriteBook?
+					<AddToFavouritesIcon book={props.book} />
+				:"cannot fave"}
 				{props.deleteBook ?
 					<Button
 						variant="contained"
