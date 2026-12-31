@@ -9,11 +9,9 @@ export const getBooks = async () => {
     return response.json();
 };
 
-export const getBook = async (args) => {
-  console.log(args)
-  const [, idPart] = args.queryKey;
-  const { id } = idPart;
-  const response = await fetch(
+export const getBook = async (id) => {
+
+  const res = await fetch(
     `http://localhost:8080/api/books/${id}`,{
 		headers: {
                 'Authorization': window.localStorage.getItem('token')
@@ -74,6 +72,7 @@ export const updateBook = async (data) => {
     )
         return res.json();
 };
+
 export const login = async (username, password) => {
     const response = await fetch('http://localhost:8080/api/users', {
         headers: {

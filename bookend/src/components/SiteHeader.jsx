@@ -8,7 +8,7 @@ const Header = () => {
   const navigate = useNavigate();
   
 	function MouseOver(event) {
-        event.target.style.background = 'red';
+        event.target.style.background = '#314EA3';
     }
 	function MouseOut(event) {
         event.target.style.background = '#1a3173';

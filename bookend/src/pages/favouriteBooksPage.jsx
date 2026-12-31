@@ -16,20 +16,6 @@ function FavoriteBooksPage() {
   }, []);
   const {favorites: bookIds } = useContext(BooksContext);
 
-  
-const doneHandler = (bookIndex) => {
-    const books = [...bookState.books];
-    books[bookIndex].done = !books[bookIndex].done;
-    updateBook(books[bookIndex]);
-    setBookState({ books });
-  }
-  const deleteHandler = (bookIndex) => {
-    const books = [...bookState.books];
-    const id = books[bookIndex]._id;
-    books.splice(bookIndex, 1);
-    deleteBook(id);
-    setBookState({ books });
-  }
 
 
   return (
@@ -52,8 +38,6 @@ const doneHandler = (bookIndex) => {
               description={book.description}
               rating={book.rating}
               key={book._id}
-              markDone={() => doneHandler(index)}
-              deleteBook={() => deleteHandler(index)}
             />
 			
 			<RemoveFromFavorites book={book} />

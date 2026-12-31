@@ -72,28 +72,6 @@ const Book = (props) => {
 							{props.rating == "One" ? <StarIcon/>: props.rating == "Two" ?<><StarIcon/><StarIcon/></>:props.rating == "Three" ? <><StarIcon/><StarIcon/><StarIcon/></>:props.rating == "Four" ?<><StarIcon/><StarIcon/><StarIcon/><StarIcon/></> :<><StarIcon/><StarIcon/><StarIcon/><StarIcon/><StarIcon/></>}
 						</Typography>
 					</Box>
-					<Box
-						sx={{
-						  display: 'flex',
-						  justifyContent: 'center',
-						  alignItems: 'baseline',
-						  mb: 2,
-						  padding: '10px',
-						  color: props.done ? 'white' : 'black'
-						}}
-					>
-						<Typography
-						  component="p"
-						  variant="subtitle"
-						  color="text.primary"
-						>
-							Published: {props.published}
-							<br/>
-							Started: {props.started_reading} 
-							<br/>
-							Finished: {props.finished_reading}
-						</Typography>
-					</Box>
 				</CardContent>
 				<CardActions
 				  sx={{
@@ -101,22 +79,25 @@ const Book = (props) => {
 					padding: '20px'
 				  }}
 				>
-					<Button
+				{props.markDone ?
+					<><Button
 						variant="contained"
 						size="small"
 						color="success"
 						onClick={props.markDone}
 					>
-					<DoneIcon/>
-					</Button>
-					<Button
+						<DoneIcon/>
+					</Button></>
+				:""}
+				{/**<Button
 						variant="filled"
 						size="small"
 						color="error"
 						onClick={props.favouriteBook}
 					>
 						<HeartIcon/>
-					</Button>
+				</Button>**/}
+				{props.deleteBook ?
 					<Button
 						variant="contained"
 						size="small"
@@ -125,6 +106,7 @@ const Book = (props) => {
 					>
 						<DeleteIcon/>
 					</Button>
+				:""}
 				</CardActions>
 			</Card>
 		</Grid>
