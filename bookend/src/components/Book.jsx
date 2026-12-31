@@ -11,6 +11,7 @@ import DoneIcon from '@mui/icons-material/Done';
 import StarIcon from '@mui/icons-material/Star';
 import HeartIcon from '@mui/icons-material/Favorite'
 import AddToFavouritesIcon from '../components/AddToFavourites';
+import RemoveFromFavoritesIcon from '../components/RemoveFromFavourites';
 
 const Book = (props) => {
 	
@@ -52,7 +53,7 @@ const Book = (props) => {
 						  variant="subtitle2"
 						  color="text.primary"
 						>
-						  Author: {props.author}
+						  Written By {props.author}
 						</Typography>
 					</Box>
 					<Box
@@ -77,7 +78,7 @@ const Book = (props) => {
 				<CardActions
 				  sx={{
 					justifyContent: 'space-between',
-					padding: '20px'
+					padding: '5px'
 				  }}
 				>
 				{props.markDone ?
@@ -92,7 +93,9 @@ const Book = (props) => {
 				:""}
 				{props.favouriteBook?
 					<AddToFavouritesIcon book={props.book} />
-				:"cannot fave"}
+				:props.removeFavourite ?
+				<RemoveFromFavoritesIcon book={props.book} />
+				:""}
 				{props.deleteBook ?
 					<Button
 						variant="contained"

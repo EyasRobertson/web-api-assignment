@@ -37,10 +37,11 @@ function FavoriteBooksPage() {
               published={book.published}
               description={book.description}
               rating={book.rating}
+			  removeFavourite={true}
+			  book={book}
               key={book._id}
             />
-			
-			<RemoveFromFavorites book={book} />
+
 			</>
           ))}
         </Grid>
