@@ -49,6 +49,12 @@ function BooksPage() {
       case "rating":
         form.rating = event.target.value;
         break;
+	case "started":
+		form.started = event.target.value;
+		break;
+	case "finished":
+		form.finshed = event.target.value;
+		break;
       default:
         form = formState;
     }

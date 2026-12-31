@@ -4,6 +4,7 @@ import Button from '@mui/material/Button';
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import InputLabel from '@mui/material/InputLabel';
+import StarIcon from '@mui/icons-material/Star';
 
 const AddBookForm = (props) => {
 
@@ -52,11 +53,11 @@ const AddBookForm = (props) => {
 			label="Book Rating"
 			onChange={(event) => props.change(event)}
 			>
-				<MenuItem value="One">One</MenuItem>
-				<MenuItem value="Two">Two</MenuItem>
-				<MenuItem value="Three">Three</MenuItem>
-				<MenuItem value="Four">Four</MenuItem>
-				<MenuItem value="Five">Five</MenuItem>
+				<MenuItem value="One"><StarIcon/></MenuItem>
+				<MenuItem value="Two"><><StarIcon/><StarIcon/></></MenuItem>
+				<MenuItem value="Three"><><StarIcon/><StarIcon/><StarIcon/></></MenuItem>
+				<MenuItem value="Four"><><StarIcon/><StarIcon/><StarIcon/><StarIcon/></></MenuItem>
+				<MenuItem value="Five"><><StarIcon/><StarIcon/><StarIcon/><StarIcon/><StarIcon/></></MenuItem>
 			</Select>
 		</div>
 		<div>
