@@ -22,7 +22,9 @@ const Book = (props) => {
 			<Card
 				sx={{
 				  backgroundColor: bgbasis =="Fantasy" ? 'purple' : 
-				  bgbasis=="Non-Fiction" ? "orange" :  bgbasis=="Sci-Fi" ? "pink" :"grey" ,
+					bgbasis=="Non-Fiction" ? "orange" :  bgbasis=="Sci-Fi" ? "lightblue" :
+					bgbasis == "Horror" ? 'red': bgbasis == "Romance" ? 'pink':
+					bgbasis == "YA" ? 'yellow' : bgbasis == 'Mystery' ? 'green': "grey",
 				  padding: '20px',
 				}}
 			>
