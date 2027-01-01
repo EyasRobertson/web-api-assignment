@@ -74,11 +74,17 @@ const Book = (props) => {
 							{props.rating == "One" ? <StarIcon/>: props.rating == "Two" ?<><StarIcon/><StarIcon/></>:props.rating == "Three" ? <><StarIcon/><StarIcon/><StarIcon/></>:props.rating == "Four" ?<><StarIcon/><StarIcon/><StarIcon/><StarIcon/></> :<><StarIcon/><StarIcon/><StarIcon/><StarIcon/><StarIcon/></>}
 						</Typography>
 					</Box>
-					<Box>
-					{console.log(props.genres)}
-					{props.genres.map((g) => {
-						return g;
-					})}
+					<Box
+						sx={{
+						  display: 'flex',
+						  justifyContent: 'center',
+						  alignItems: 'baseline',
+						  mb: 2,
+						  padding: '5px',
+						  color: props.done ? 'white' : 'black'
+					}}>
+					<b>Genres</b> : {props.genres.join(", ")}
+
 					</Box>
 				</CardContent>
 				<CardActions
@@ -87,6 +93,7 @@ const Book = (props) => {
 					padding: '5px'
 				  }}
 				>
+				
 				{props.markDone ?
 					<><Button
 						variant="contained"
@@ -97,11 +104,13 @@ const Book = (props) => {
 						<DoneIcon/>
 					</Button></>
 				:""}
+				
 				{props.favouriteBook?
 					<AddToFavouritesIcon book={props.book} />
 				:props.removeFavourite ?
 				<RemoveFromFavoritesIcon book={props.book} />
 				:""}
+				
 				{props.deleteBook ?
 					<Button
 						variant="contained"
@@ -112,6 +121,7 @@ const Book = (props) => {
 						<DeleteIcon/>
 					</Button>
 				:""}
+				
 				</CardActions>
 			</Card>
 		</Grid>

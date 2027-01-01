@@ -1,18 +1,21 @@
-import React, { useState } from "react";
+import React, { createContext, useState, useEffect } from "react";
+import { getFavourites } from '../api/book-api';
 
 export const BooksContext = React.createContext(null);
 
 const BooksContextProvider = (props) => {
   const [favorites, setFavorites] = useState( [] )
+  
+  useEffect(() => {
+		getFavorites().then(books => {
+			setFavorites(books);
+		})
+  })
 
   const addToFavorites = (book) => {
-    let newFavorites = [];
-    if (!favorites.includes(book._id)){
+    await addFavourite(book._id);
       newFavorites = [...favorites, book._id];
-    }
-    else{
-      newFavorites = [...favorites];
-    }
+
     setFavorites(newFavorites)
   };
   

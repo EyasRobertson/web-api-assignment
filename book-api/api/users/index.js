@@ -55,4 +55,24 @@ async function authenticateUser(req, res) {
     }
 }
 
+//get favourites for a user
+router.get('/favourites',asyncHandler(async(req,res) => {
+	const user = await User.findByUserName(req.body.username).populate('favourites');
+	res.status(200).json({success:true, msg:"favourites retrived"});
+}));
+
+router.post('/favourites',asyncHandler(async(req,res) => {
+	const user = await User.findByUserName(req.body.username);
+	
+	const bookId = req.body.bookId;
+	
+	if(!user.favourites.includes(bookId)){
+		user.favourites.push(bookId);
+		await user.save();
+		res.status(200).json({success:true,msg:"Book added to favourites"})
+	}else{
+		res.status(409).json({success:false,msg:"already a favourite"});
+	}
+});
+
 export default router;
