@@ -14,11 +14,15 @@ function BooksPage() {
       setBookState({ books: books });
     });
   }, []);
+  
   const [formState, setFormState] = useState({
     title: "",
-    description: "",
-    deadline: "",
-    priority: "Low"
+    author: "",
+    published: "",
+	genres:[],
+    rating: "",
+	started:"",
+	finished:""
   });
   //console.log(formState);
   const doneHandler = (bookIndex) => {
@@ -46,6 +50,15 @@ function BooksPage() {
       case "published":
         form.published = event.target.value;
         break;
+	  case "genres":
+        if (event.target.checked) {
+			form.genres = [...form.genres, event.target.value];
+		} else {
+        form.genres = form.genres.filter(
+            genre => genre !== event.target.value
+        );
+		}
+        break;
       case "rating":
         form.rating = event.target.value;
         break;
@@ -53,7 +66,7 @@ function BooksPage() {
 		form.started = event.target.value;
 		break;
 	case "finished":
-		form.finshed = event.target.value;
+		form.finished = event.target.value;
 		break;
       default:
         form = formState;
@@ -86,6 +99,7 @@ function BooksPage() {
               author={book.author}
               published={book.published}
               description={book.description}
+			  genres={book.genres}
               rating={book.rating}
               key={book._id}
               markDone={() => doneHandler(index)}

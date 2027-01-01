@@ -5,9 +5,14 @@ import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import InputLabel from '@mui/material/InputLabel';
 import StarIcon from '@mui/icons-material/Star';
+import * as React from 'react';
+import Rating from '@mui/material/Rating';
+import FormGroup from '@mui/material/FormGroup';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import Checkbox from '@mui/material/Checkbox';
+
 
 const AddBookForm = (props) => {
-
   return (
 	<Box
 	  component="form"
@@ -46,6 +51,33 @@ const AddBookForm = (props) => {
 		  />
 		</div>
 		<div>
+			<InputLabel id="genre-label">Genres</InputLabel>
+			<FormGroup name="genres">
+			  <FormControlLabel  control={<Checkbox 
+				value="Fantasy" name="genres"
+				onChange={(event) => props.change(event)} />} label="Fantasy" />
+			  <FormControlLabel  control={<Checkbox 
+				value="Sci-Fi" name="genres"
+				onChange={(event) => props.change(event)} />} label="Sci-Fi" />
+			  <FormControlLabel  control={<Checkbox
+			   value="Non-Fiction" name="genres"
+			   onChange={(event) => props.change(event)} />} label="Non-Fiction" />
+			  <FormControlLabel  control={<Checkbox 
+				value="Romance" name="genres"
+				onChange={(event) => props.change(event)} />} label="Romance" />
+			  <FormControlLabel  control={<Checkbox 
+				value="Mystery" name="genres"
+				onChange={(event) => props.change(event)} />} label="Mystery" />
+			  <FormControlLabel  control={<Checkbox 
+				value="Horror" name="genres"
+				onChange={(event) => props.change(event)} />} label="Horror" />
+			  <FormControlLabel  control={<Checkbox 
+				value="YA" name="genres"
+				onChange={(event) => props.change(event)} />} label="YA" />
+			</FormGroup>
+		</div>
+
+		<div>
 			<InputLabel id="rating-label">Rating</InputLabel>
 			<Select
 			labelId="rating-label"
@@ -60,6 +92,19 @@ const AddBookForm = (props) => {
 				<MenuItem value="Five"><><StarIcon/><StarIcon/><StarIcon/><StarIcon/><StarIcon/></></MenuItem>
 			</Select>
 		</div>
+		{/**
+		<div>
+			<Rating
+			id="simple-controlled"
+			name="rating"
+			value={value}
+			onChange={(event, newValue) => { 
+			  setValue(newValue);
+			  props.change(event);
+			}}
+			/>
+		</div>
+			**/}
 		<div>
 		  <TextField
 			name="started"

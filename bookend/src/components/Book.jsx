@@ -15,16 +15,14 @@ import RemoveFromFavoritesIcon from '../components/RemoveFromFavourites';
 
 const Book = (props) => {
 	
-	const rateNum = props.rating;
-	
-	
-	
-    
+	const bgbasis = props.genres[0];
+
     return (
 		<Grid key={props.id} size={{ xs: 8, sm:6, md: 4 }}>
 			<Card
 				sx={{
-				  backgroundColor: props.done ? 'darkgreen' : 'lightgreen',
+				  backgroundColor: bgbasis =="Fantasy" ? 'purple' : 
+				  bgbasis=="Non-Fiction" ? "orange" :  bgbasis=="Sci-Fi" ? "pink" :"grey" ,
 				  padding: '20px',
 				}}
 			>
@@ -73,6 +71,12 @@ const Book = (props) => {
 						>
 							{props.rating == "One" ? <StarIcon/>: props.rating == "Two" ?<><StarIcon/><StarIcon/></>:props.rating == "Three" ? <><StarIcon/><StarIcon/><StarIcon/></>:props.rating == "Four" ?<><StarIcon/><StarIcon/><StarIcon/><StarIcon/></> :<><StarIcon/><StarIcon/><StarIcon/><StarIcon/><StarIcon/></>}
 						</Typography>
+					</Box>
+					<Box>
+					{console.log(props.genres)}
+					{props.genres.map((g) => {
+						return g;
+					})}
 					</Box>
 				</CardContent>
 				<CardActions

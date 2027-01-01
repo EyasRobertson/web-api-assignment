@@ -9,8 +9,9 @@ const BookSchema = new Schema({
 	title: { type: String, required: true },
 	author: { type: String, required: true },
 	published: Date,
-	done: Boolean,
-	rating: {type: String, enum: ["One","Two","Three","Four","Five"]},
+	genres:{type:[String],
+			enum:["Fantasy","Sci-Fi","Non-Fiction","Romance","Mystery","Horror","YA"]},
+	rating: {type: String, enum: ["","One","Two","Three","Four","Five"]},
 	started_reading:Date,
 	finished_reading: Date
 });
