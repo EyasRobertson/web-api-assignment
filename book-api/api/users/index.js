@@ -77,4 +77,12 @@ router.post('/favourites',authenticate,asyncHandler(async(req,res) => {
 	}
 }));
 
+router.delete('/favourites/:id',authenticate,asyncHandler(async(req,res) => {
+	const user = await User.findByUserName(req.user.username);
+	user.favourites = user.favourites.filter(
+		id => id.toString() !== req.params.id);
+	await user.save();
+	res.status(200).json({success:true,msg:"Book removed from favourites"});
+}))
+
 export default router;

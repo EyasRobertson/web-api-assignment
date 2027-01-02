@@ -118,3 +118,14 @@ export const addFavourite = async (id) => {
 	});
 	return response.json();
 };
+
+export const removeFavourite = async(id) =>{
+	const response = await fetch(
+	`http://localhost:8080/api/users/favourites/${id}`,{
+		method: 'DELETE',
+		headers:{
+			'Authorization': window.localStorage.getItem('token')
+		}
+	});
+	return response.json();	
+};

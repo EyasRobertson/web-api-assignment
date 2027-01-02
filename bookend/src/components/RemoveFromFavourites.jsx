@@ -8,7 +8,7 @@ const RemoveFromFavoritesIcon = ({ book }) => {
 
   const handleRemoveFromFavorites = (e) => {
     e.preventDefault();
-    context.removeFromFavorites(book);
+    context.removeFromFavourites(book);
   };
   return (
     <IconButton

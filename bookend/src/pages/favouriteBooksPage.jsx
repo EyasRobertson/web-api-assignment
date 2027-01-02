@@ -2,7 +2,7 @@ import { useContext, useState, useEffect } from 'react';
 import { BooksContext } from "../contexts/bookContext";
 import { getFavourites } from "../api/book-api";
 import Book from '../components/Book';
-import RemoveFromFavorites from "../components/RemoveFromFavourites";
+import removeFromFavourites from "../contexts/bookContext.jsx";
 import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
 import RemoveFromFavoritesIcon from '../components/RemoveFromFavourites';
@@ -11,6 +11,7 @@ function FavoriteBooksPage() {
 	const [bookState, setBookState] = useState({ books: [] });
 	useEffect(() => {
     getFavourites().then(books => {
+		console.log(books);
       setBookState({ books: books });
     });
   }, []);
@@ -29,7 +30,7 @@ function FavoriteBooksPage() {
             justifyContent: "center"
           }}
         >
-          {bookState.books.map((book, index) => (
+          {bookState.books.map((book) => (
 		  <>
             <Book
               title={book.title}
@@ -38,7 +39,7 @@ function FavoriteBooksPage() {
               description={book.description}
 			  genres={book.genres}
               rating={book.rating}
-			  removeFavourite={true}
+			  removeFavourite={() => removeFromFavourites(book)}
 			  book={book}
               key={book._id}
             />

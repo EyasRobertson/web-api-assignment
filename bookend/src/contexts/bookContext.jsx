@@ -1,5 +1,5 @@
 import React, { createContext, useState, useEffect } from "react";
-import { getFavourites, addFavourite } from '../api/book-api';
+import { getFavourites, addFavourite, removeFavourite } from '../api/book-api';
 
 export const BooksContext = React.createContext(null);
 
@@ -18,10 +18,13 @@ const BooksContextProvider = (props) => {
     setFavorites([...favorites, book._id])
   };
   
-    const removeFromFavourites = (book) => {
-    setFavorites( favorites.filter(
-      (mId) => mId !== book._id
-    ) )
+    const removeFromFavourites = async(book) => {
+		await removeFavourite(book._id);
+		setFavorites( 
+			favorites.filter(
+				(mId) => mId !== book._id
+			)
+		)
   };
   
 
