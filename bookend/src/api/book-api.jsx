@@ -95,7 +95,7 @@ export const signup = async (username, password) => {
     return response.json();
 };
 
-export const getFavorites = async() =>{
+export const getFavourites = async() =>{
 	const response = await fetch(
         `http://localhost:8080/api/users/favourites`, {
             headers: {
@@ -106,14 +106,15 @@ export const getFavorites = async() =>{
     return response.json();
 };
 
-export const addFave = async (id) => {
-	const response = await fetch('/api/users/favourites', {
+export const addFavourite = async (id) => {
+	const response = await fetch(
+	`http://localhost:8080/api/users/favourites`, {
 		method:'POST',
 		headers:{
 			'Content-Type':'application/json',
 			'Authorization': window.localStorage.getItem('token')
 		},
-		body:JSON.stringify({ bookId })
+		body:JSON.stringify({ id })
 	});
 	return response.json();
 };

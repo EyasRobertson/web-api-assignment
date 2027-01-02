@@ -2,6 +2,7 @@ import express from 'express';
 import User from './userModel';
 import asyncHandler from 'express-async-handler';
 import jwt from 'jsonwebtoken';
+import authenticate from '../../authenticate/index.js';
 
 const router = express.Router(); 
 
@@ -56,15 +57,16 @@ async function authenticateUser(req, res) {
 }
 
 //get favourites for a user
-router.get('/favourites',asyncHandler(async(req,res) => {
-	const user = await User.findByUserName(req.body.username).populate('favourites');
-	res.status(200).json({success:true, msg:"favourites retrived"});
+router.get('/favourites',authenticate,asyncHandler(async(req,res) => {
+	const user = await User.findByUserName(req.user.username).populate('favourites');
+	res.status(200).json(user.favourites);
 }));
 
-router.post('/favourites',asyncHandler(async(req,res) => {
-	const user = await User.findByUserName(req.body.username);
+router.post('/favourites',authenticate,asyncHandler(async(req,res) => {
+	const username = req.user.username;
 	
-	const bookId = req.body.bookId;
+	const user = await User.findByUserName(username);
+	const bookId = req.body.id;
 	
 	if(!user.favourites.includes(bookId)){
 		user.favourites.push(bookId);
@@ -73,6 +75,6 @@ router.post('/favourites',asyncHandler(async(req,res) => {
 	}else{
 		res.status(409).json({success:false,msg:"already a favourite"});
 	}
-});
+}));
 
 export default router;

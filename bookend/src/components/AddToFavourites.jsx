@@ -8,7 +8,7 @@ const AddToFavouritesIcon = ({ book }) => {
 
   const handleAddToFavorites = (e) => {
     e.preventDefault();
-    context.addToFavorites(book);
+    context.addToFavourites(book);
 	console.log(book._id)
   };
 
